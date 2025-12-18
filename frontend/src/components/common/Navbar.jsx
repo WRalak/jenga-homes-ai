@@ -26,16 +26,14 @@ const Navbar = () => {
   }
 
   return (
-    <nav className="bg-white shadow-lg">
+    <nav className="bg-[#41644A] fixed w-full z-10 top-0 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center">
-              <Home className="h-8 w-8 text-primary-600" />
-              <span className="ml-2 text-xl font-bold text-gray-900">
-                Jenga Homes
-              </span>
+              <Home className="h-8 w-8 text-white" />
+              <span className="ml-2 text-xl font-bold text-white">Jenga Homes</span>
             </Link>
           </div>
 
@@ -45,7 +43,7 @@ const Navbar = () => {
               <Link
                 key={item.name}
                 to={item.path}
-                className="flex items-center px-3 py-2 text-gray-700 hover:text-primary-600 transition"
+                className="flex items-center px-3 py-2 text-white hover:text-gray-200 transition"
               >
                 {item.icon}
                 <span className="ml-2">{item.name}</span>
@@ -55,7 +53,7 @@ const Navbar = () => {
             {/* Language Toggle */}
             <button
               onClick={toggleLanguage}
-              className="flex items-center px-3 py-2 text-gray-700 hover:text-primary-600 transition"
+              className="flex items-center px-3 py-2 text-white hover:text-gray-200 transition"
             >
               <Globe size={20} />
               <span className="ml-2">{language.toUpperCase()}</span>
@@ -70,11 +68,11 @@ const Navbar = () => {
                     alt={user.name}
                     className="h-8 w-8 rounded-full"
                   />
-                  <span className="ml-2 text-sm font-medium">{user.name}</span>
+                  <span className="ml-2 text-sm font-medium text-white">{user.name}</span>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition"
+                  className="flex items-center px-4 py-2 text-sm font-medium text-gray-200 hover:text-white transition"
                 >
                   <LogOut size={20} />
                   <span className="ml-2">{t('logout')}</span>
@@ -84,13 +82,13 @@ const Navbar = () => {
               <div className="flex items-center space-x-4">
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 transition"
+                  className="px-4 py-2 text-sm font-medium text-white hover:text-gray-200 transition"
                 >
                   {t('login')}
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 transition"
+                  className="px-4 py-2 text-sm font-medium text-[#41644A] bg-white rounded-md hover:bg-gray-100 transition"
                 >
                   {t('register')}
                 </Link>
@@ -102,7 +100,7 @@ const Navbar = () => {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-700 hover:text-primary-600 focus:outline-none"
+              className="inline-flex items-center justify-center p-2 rounded-md text-white hover:text-gray-200 focus:outline-none"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -113,12 +111,12 @@ const Navbar = () => {
       {/* Mobile menu */}
       {isOpen && (
         <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-red-600">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className="flex items-center px-3 py-2 text-gray-700 hover:text-primary-600 transition"
+                className="flex items-center px-3 py-2 text-white hover:text-gray-200 transition"
                 onClick={() => setIsOpen(false)}
               >
                 {item.icon}
@@ -132,12 +130,10 @@ const Navbar = () => {
                 toggleLanguage();
                 setIsOpen(false);
               }}
-              className="flex items-center w-full px-3 py-2 text-gray-700 hover:text-primary-600 transition"
+              className="flex items-center w-full px-3 py-2 text-white hover:text-gray-200 transition"
             >
               <Globe size={20} />
-              <span className="ml-2">
-                {language === 'en' ? 'Swahili' : 'English'}
-              </span>
+              <span className="ml-2">{language === 'en' ? 'Swahili' : 'English'}</span>
             </button>
 
             {/* Auth Buttons Mobile */}
@@ -149,11 +145,11 @@ const Navbar = () => {
                     alt={user.name}
                     className="h-8 w-8 rounded-full"
                   />
-                  <span className="ml-2 text-sm font-medium">{user.name}</span>
+                  <span className="ml-2 text-sm font-medium text-white">{user.name}</span>
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center w-full px-3 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition"
+                  className="flex items-center w-full px-3 py-2 text-sm font-medium text-gray-200 hover:text-white transition"
                 >
                   <LogOut size={20} />
                   <span className="ml-2">{t('logout')}</span>
@@ -163,14 +159,14 @@ const Navbar = () => {
               <>
                 <Link
                   to="/login"
-                  className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary-600 transition"
+                  className="block px-3 py-2 text-base font-medium text-white hover:text-gray-200 transition"
                   onClick={() => setIsOpen(false)}
                 >
                   {t('login')}
                 </Link>
                 <Link
                   to="/register"
-                  className="block px-3 py-2 text-base font-medium text-white bg-primary-600 rounded-md hover:bg-primary-700 transition"
+                  className="block px-3 py-2  font-medium text-[#41644A] bg-white rounded-md "
                   onClick={() => setIsOpen(false)}
                 >
                   {t('register')}

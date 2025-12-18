@@ -7,14 +7,12 @@ import PropertyMap from '../components/property/PropertyMap';
 import SearchBar from '../components/common/SearchBar';
 import { useLanguage } from '../context/LanguageContext';
 import { 
-  Home as HomeIcon,
   TrendingUp,
   Shield,
   Globe,
+
   Star,
-  Users,
-  MapPin,
-  Filter
+  MapPin
 } from 'lucide-react';
 
 const Home = () => {
@@ -34,10 +32,10 @@ const Home = () => {
     'featuredProperties',
     async () => {
       const res = await axios.get('/api/properties?featured=true&limit=6');
-      return res.data.data;
+      return res.data?.data || [];
     },
     {
-      onSuccess: (data) => setFeaturedProperties(data)
+      onSuccess: (data) => setFeaturedProperties(data || [])
     }
   );
 
@@ -46,12 +44,12 @@ const Home = () => {
     'recentProperties',
     async () => {
       const res = await axios.get('/api/properties?limit=8&sort=newest');
-      return res.data.data;
+      return res.data?.data || [];
     },
     {
       onSuccess: (data) => {
-        setRecentProperties(data);
-        setMapProperties(data.slice(0, 10));
+        setRecentProperties(data || []);
+        setMapProperties((data || []).slice(0, 10));
       }
     }
   );
@@ -60,7 +58,7 @@ const Home = () => {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        // In a real app, these would be API calls
+        // Placeholder for real API calls
         setStats({
           totalProperties: 1250,
           totalAgents: 240,
@@ -71,7 +69,6 @@ const Home = () => {
         console.error('Error fetching stats:', error);
       }
     };
-    
     fetchStats();
   }, []);
 
@@ -101,31 +98,48 @@ const Home = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-primary-600 to-primary-800 text-white">
-        <div className="absolute inset-0 bg-black opacity-20"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              Find Your Perfect Home in East Africa
-            </h1>
-            <p className="text-xl md:text-2xl mb-8 opacity-90">
-              AI-powered real estate platform connecting buyers, sellers, and agents
-            </p>
-            
-            {/* Search Bar */}
-            <div className="max-w-3xl mx-auto">
-              <SearchBar />
-            </div>
-            
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <div className="flex items-center">
-                <MapPin className="h-5 w-5 mr-2" />
-                <span>Kenya · Uganda · Tanzania · Rwanda · Burundi</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+         <section className="relative min-h-[600px] flex items-center overflow-hidden">
+  {/* Background Image with Overlays */}
+  <div className="absolute inset-0">
+    {/* Replace with your image path */}
+    <img
+      src="/public/hero.jpg"  // Replace with your image URL
+      alt="Modern real estate properties in East Africa"
+      className="w-full h-full object-cover"
+      onError={(e) => {
+        e.target.style.display = 'none'; // Hide if image fails to load
+      }}
+    />
+    {/* Gradient overlay for better text readability */}
+    <div className="absolute inset-0 bg-gradient-to-r from-primary-600/80 via-primary-700/60 to-primary-800/50"></div>
+   
+  </div>
+
+  {/* Content */}
+  <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+    <div className="text-center">
+      {/* Optional Badge */}
+      <div className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-8">
+        <span className="text-sm font-semibold">🏆 #1 Real Estate Platform</span>
+      </div>
+      
+      <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+        Find Your Perfect Home in <span className="">East Africa</span>
+      </h1>
+      
+      <p className="text-xl md:text-xl mb-10 max-w-3xl mx-auto text-white/95 leading-relaxed">
+        AI-powered real estate platform connecting buyers, sellers, and agents across 5 countries
+      </p>
+
+    {/* Search Bar - Centered */}
+    <div className="max-w-4xl mx-auto mb-12">
+      <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-1 border border-white/20">
+        <SearchBar />
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
 
       {/* Features Section */}
       <section className="py-16 bg-gray-50">
@@ -139,7 +153,7 @@ const Home = () => {
               real estate in East Africa
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
               <div
@@ -176,7 +190,7 @@ const Home = () => {
               View All →
             </Link>
           </div>
-          
+
           {loadingFeatured ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[...Array(6)].map((_, i) => (
@@ -240,13 +254,19 @@ const Home = () => {
               Explore properties across East Africa with our interactive map
             </p>
           </div>
-          
+
           <div className="mb-8">
-            <PropertyMap 
-              properties={mapProperties}
-              center={[-1.286389, 36.817223]} // Nairobi
-              zoom={6}
-            />
+            {mapProperties.length > 0 ? (
+              <PropertyMap 
+                properties={mapProperties}
+                center={[-1.286389, 36.817223]} // Nairobi
+                zoom={6}
+              />
+            ) : (
+              <div className="w-full h-96 rounded-lg bg-gray-100 flex items-center justify-center">
+                Loading map properties...
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -270,7 +290,7 @@ const Home = () => {
               View All →
             </Link>
           </div>
-          
+
           {loadingRecent ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(8)].map((_, i) => (
